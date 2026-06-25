@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/extensions/localization_ext.dart';
 import '../widgets/auth_input_field.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -18,10 +19,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your email';
+      return context.l10n.pleaseEnterEmail;
     }
     if (!_emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email';
+      return context.l10n.pleaseEnterValidEmail;
     }
     return null;
   }
@@ -41,8 +42,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
         // Show success message
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Password reset link sent to your email!'),
+          SnackBar(
+            content: Text(context.l10n.resetLinkSent),
             backgroundColor: Colors.green,
           ),
         );
@@ -61,6 +62,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -84,7 +86,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // Reset Password Title
                   Text(
-                    'Reset Password',
+                    l10n.resetPassword,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -94,7 +96,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // Subtitle
                   Text(
-                    'Enter your email to receive a password reset link',
+                    l10n.enterEmailToReset,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -104,8 +106,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // Email Field
                   AuthInputField(
-                    labelText: 'Email',
-                    hintText: 'Enter your email',
+                    labelText: l10n.email,
+                    hintText: l10n.enterYourEmail,
                     prefixIcon: Icons.email_outlined,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -131,9 +133,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'Send Reset Link',
-                            style: TextStyle(fontSize: 16),
+                        : Text(
+                            l10n.sendResetLink,
+                            style: const TextStyle(fontSize: 16),
                           ),
                   ),
                   const SizedBox(height: 16),
@@ -149,9 +151,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text(
-                      'Back to Login',
-                      style: TextStyle(fontSize: 16),
+                    child: Text(
+                      l10n.backToLogin,
+                      style: const TextStyle(fontSize: 16),
                     ),
                   ),
                 ],

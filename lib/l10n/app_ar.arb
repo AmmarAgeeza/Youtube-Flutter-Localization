@@ -1,0 +1,47 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "تطبيق الترجمة",
+
+  "welcomeBack": "مرحباً بعودتك",
+  "signInToContinue": "سجل الدخول للمتابعة",
+  "createAccount": "إنشاء حساب",
+  "signUpToGetStarted": "سجل للبدء",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "enterEmailToReset": "أدخل بريدك الإلكتروني لتلقي رابط إعادة تعيين كلمة المرور",
+
+  "email": "البريد الإلكتروني",
+  "enterYourEmail": "أدخل بريدك الإلكتروني",
+  "password": "كلمة المرور",
+  "enterYourPassword": "أدخل كلمة المرور",
+  "fullName": "الاسم الكامل",
+  "enterYourFullName": "أدخل اسمك الكامل",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "confirmYourPassword": "أكد كلمة المرور",
+
+  "login": "تسجيل الدخول",
+  "register": "إنشاء حساب",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "sendResetLink": "إرسال رابط إعادة التعيين",
+  "backToLogin": "العودة لتسجيل الدخول",
+
+  "dontHaveAccount": "ليس لديك حساب؟",
+  "alreadyHaveAccount": "لديك حساب بالفعل؟",
+
+  "loginSuccessful": "تم تسجيل الدخول بنجاح!",
+  "registrationSuccessful": "تم التسجيل بنجاح! يرجى تسجيل الدخول.",
+  "resetLinkSent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني!",
+
+  "pleaseEnterName": "الرجاء إدخال اسمك",
+  "nameMinLength": "يجب أن يكون الاسم مكوناً من حرفين على الأقل",
+  "pleaseEnterEmail": "الرجاء إدخال بريدك الإلكتروني",
+  "pleaseEnterValidEmail": "الرجاء إدخال بريد إلكتروني صحيح",
+  "pleaseEnterPassword": "الرجاء إدخال كلمة المرور",
+  "passwordMinLength": "يجب أن تكون كلمة المرور مكونة من 6 أحرف على الأقل",
+  "pleaseConfirmPassword": "الرجاء تأكيد كلمة المرور",
+  "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية"
+}

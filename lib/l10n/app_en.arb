@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Localization App",
+
+  "welcomeBack": "Welcome Back",
+  "signInToContinue": "Sign in to continue",
+  "createAccount": "Create Account",
+  "signUpToGetStarted": "Sign up to get started",
+  "resetPassword": "Reset Password",
+  "enterEmailToReset": "Enter your email to receive a password reset link",
+
+  "email": "Email",
+  "enterYourEmail": "Enter your email",
+  "password": "Password",
+  "enterYourPassword": "Enter your password",
+  "fullName": "Full Name",
+  "enterYourFullName": "Enter your full name",
+  "confirmPassword": "Confirm Password",
+  "confirmYourPassword": "Confirm your password",
+
+  "login": "Login",
+  "register": "Register",
+  "forgotPassword": "Forgot Password?",
+  "sendResetLink": "Send Reset Link",
+  "backToLogin": "Back to Login",
+
+  "dontHaveAccount": "Don't have an account?",
+  "alreadyHaveAccount": "Already have an account?",
+
+  "loginSuccessful": "Login successful!",
+  "registrationSuccessful": "Registration successful! Please login.",
+  "resetLinkSent": "Password reset link sent to your email!",
+
+  "pleaseEnterName": "Please enter your name",
+  "nameMinLength": "Name must be at least 2 characters",
+  "pleaseEnterEmail": "Please enter your email",
+  "pleaseEnterValidEmail": "Please enter a valid email",
+  "pleaseEnterPassword": "Please enter your password",
+  "passwordMinLength": "Password must be at least 6 characters",
+  "pleaseConfirmPassword": "Please confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic"
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/extensions/localization_ext.dart';
 import '../widgets/auth_input_field.dart';
-import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -22,40 +23,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String? _validateName(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your name';
+      return context.l10n.pleaseEnterName;
     }
     if (value.length < 2) {
-      return 'Name must be at least 2 characters';
+      return context.l10n.nameMinLength;
     }
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your email';
+      return context.l10n.pleaseEnterEmail;
     }
     if (!_emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email';
+      return context.l10n.pleaseEnterValidEmail;
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your password';
+      return context.l10n.pleaseEnterPassword;
     }
     if (value.length < 6) {
-      return 'Password must be at least 6 characters';
+      return context.l10n.passwordMinLength;
     }
     return null;
   }
 
   String? _validateConfirmPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return context.l10n.pleaseConfirmPassword;
     }
     if (value != _passwordController.text) {
-      return 'Passwords do not match';
+      return context.l10n.passwordsDoNotMatch;
     }
     return null;
   }
@@ -75,8 +76,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
         // Show success message
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Registration successful! Please login.'),
+          SnackBar(
+            content: Text(context.l10n.registrationSuccessful),
             backgroundColor: Colors.green,
           ),
         );
@@ -98,6 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -121,28 +123,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // Create Account Title
                   Text(
-                    'Create Account',
+                    l10n.createAccount,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
 
                   // Subtitle
                   Text(
-                    'Sign up to get started',
+                    l10n.signUpToGetStarted,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 48),
 
                   // Name Field
                   AuthInputField(
-                    labelText: 'Full Name',
-                    hintText: 'Enter your full name',
+                    labelText: l10n.fullName,
+                    hintText: l10n.enterYourFullName,
                     prefixIcon: Icons.person_outlined,
                     controller: _nameController,
                     keyboardType: TextInputType.name,
@@ -152,8 +154,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // Email Field
                   AuthInputField(
-                    labelText: 'Email',
-                    hintText: 'Enter your email',
+                    labelText: l10n.email,
+                    hintText: l10n.enterYourEmail,
                     prefixIcon: Icons.email_outlined,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -163,8 +165,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // Password Field
                   AuthInputField(
-                    labelText: 'Password',
-                    hintText: 'Enter your password',
+                    labelText: l10n.password,
+                    hintText: l10n.enterYourPassword,
                     prefixIcon: Icons.lock_outlined,
                     obscureText: true,
                     controller: _passwordController,
@@ -174,8 +176,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                   // Confirm Password Field
                   AuthInputField(
-                    labelText: 'Confirm Password',
-                    hintText: 'Confirm your password',
+                    labelText: l10n.confirmPassword,
+                    hintText: l10n.confirmYourPassword,
                     prefixIcon: Icons.lock_outlined,
                     obscureText: true,
                     controller: _confirmPasswordController,
@@ -201,9 +203,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'Register',
-                            style: TextStyle(fontSize: 16),
+                        : Text(
+                            l10n.register,
+                            style: const TextStyle(fontSize: 16),
                           ),
                   ),
                   const SizedBox(height: 24),
@@ -212,12 +214,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Already have an account? '),
+                      Text(l10n.alreadyHaveAccount),
                       TextButton(
                         onPressed: () {
                           Navigator.pop(context);
                         },
-                        child: const Text('Login'),
+                        child: Text(l10n.login),
                       ),
                     ],
                   ),

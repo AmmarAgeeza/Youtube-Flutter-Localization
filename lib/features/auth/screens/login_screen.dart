@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/extensions/localization_ext.dart';
 import '../widgets/auth_input_field.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
@@ -21,20 +22,20 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your email';
+      return context.l10n.pleaseEnterEmail;
     }
     if (!_emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email';
+      return context.l10n.pleaseEnterValidEmail;
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your password';
+      return context.l10n.pleaseEnterPassword;
     }
     if (value.length < 6) {
-      return 'Password must be at least 6 characters';
+      return context.l10n.passwordMinLength;
     }
     return null;
   }
@@ -47,14 +48,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
       // Simulate login process
       Future.delayed(const Duration(seconds: 1), () {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
         });
 
         // Show success message
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Login successful!'),
+          SnackBar(
+            content: Text(context.l10n.loginSuccessful),
             backgroundColor: Colors.green,
           ),
         );
@@ -71,6 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -94,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Welcome Title
                   Text(
-                    'Welcome Back',
+                    l10n.welcomeBack,
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -104,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Subtitle
                   Text(
-                    'Sign in to continue',
+                    l10n.signInToContinue,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -114,8 +117,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Email Field
                   AuthInputField(
-                    labelText: 'Email',
-                    hintText: 'Enter your email',
+                    labelText: l10n.email,
+                    hintText: l10n.enterYourEmail,
                     prefixIcon: Icons.email_outlined,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -125,8 +128,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Password Field
                   AuthInputField(
-                    labelText: 'Password',
-                    hintText: 'Enter your password',
+                    labelText: l10n.password,
+                    hintText: l10n.enterYourPassword,
                     prefixIcon: Icons.lock_outlined,
                     obscureText: true,
                     controller: _passwordController,
@@ -136,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Forgot Password Button
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
                       onPressed: () {
                         Navigator.push(
@@ -146,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         );
                       },
-                      child: const Text('Forgot Password?'),
+                      child: Text(l10n.forgotPassword),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -169,9 +172,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'Login',
-                            style: TextStyle(fontSize: 16),
+                        : Text(
+                            l10n.login,
+                            style: const TextStyle(fontSize: 16),
                           ),
                   ),
                   const SizedBox(height: 24),
@@ -180,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Don\'t have an account? '),
+                      Text(l10n.dontHaveAccount),
                       TextButton(
                         onPressed: () {
                           Navigator.push(
@@ -190,7 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           );
                         },
-                        child: const Text('Register'),
+                        child: Text(l10n.register),
                       ),
                     ],
                   ),
